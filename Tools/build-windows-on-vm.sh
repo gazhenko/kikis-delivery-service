@@ -3,7 +3,7 @@ set -euo pipefail
 # Requires the licensed VM and Windows Mono standalone support. Close its project editor first.
 # The export is not run on Windows here; it is packaged for the release and noted as untested.
 project_dir=$(cd -- "$(dirname -- "$0")/.." && pwd)
-bash "$project_dir/Tools/sync-to-vm.sh"
+bash "$project_dir/Tools/sync-to-vm.sh" --build-only
 dev=${KORIKO_DEV_BUILD:-0}
 ssh -o BatchMode=yes -o StrictHostKeyChecking=yes kiki-unity \
   "mkdir -p /home/jim/Projects/kikis-delivery-desktop/Logs && KORIKO_DEV_BUILD=$dev /home/jim/Unity/6000.3.20f1/Editor/Unity -batchmode -nographics -buildTarget StandaloneWindows64 -projectPath /home/jim/Projects/kikis-delivery-desktop -executeMethod Koriko.Editor.DesktopBuild.Windows -quit -logFile /home/jim/Projects/kikis-delivery-desktop/Logs/windows-build.log"
