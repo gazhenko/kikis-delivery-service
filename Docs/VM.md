@@ -49,3 +49,10 @@ Official references:
 The account holder accepted Hub terms and signed in on 2026-09-27. The editor subsequently resolved the Unity Personal entitlement, imported the project and exported a universal Mac application. The first import needed a restart after enabling the new Input System; that setting is now retained in version-controlled ProjectSettings.
 
 Use this machine for imports, compilation, tests and build storage. Software-rendered views are not performance evidence for a GPU-equipped desktop. The exported Intel/ARM64 Mac app passed local code-signature verification and launched using Metal on the Mac's Apple M1 Pro. See `VERIFICATION.md` for traversal results and remaining checks.
+
+## Syncing build inputs
+
+The Mac, Windows and Linux build scripts call `bash Tools/sync-to-vm.sh --build-only`.
+This leaves the repository's top-level `Docs/` captures and `art-source/` Blender files
+on the host. Unity imports the exports in `Assets/`. Run `bash Tools/sync-to-vm.sh`
+without arguments for a full sync. Neither mode deletes existing guest files.
